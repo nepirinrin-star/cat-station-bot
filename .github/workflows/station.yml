@@ -1,0 +1,23 @@
+name: Station Rotation Notice
+on:
+  schedule:
+    - cron: '3,33 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: station-notice
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python main.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
