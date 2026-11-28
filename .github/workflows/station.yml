@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '3,33 * * * *'
   workflow_dispatch:
+    inputs:
+      test_post:
+        description: 'テスト投稿（メンションなし）'
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -21,3 +26,4 @@ jobs:
       - run: python main.py
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          TEST_POST: ${{ inputs.test_post }}
